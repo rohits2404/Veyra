@@ -15,8 +15,12 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-    title: "Veyra",
-    description: "A Multi-Tenant AI SaaS Workspace For Managing Persistent AI Conversations, Reusable Prompt Libraries, Workspaces, Usage Credits, And Subscription-Based AI Access.",
+    title: "VEYRA",
+    description:
+        "A Multi-Tenant AI SaaS Workspace For Managing Persistent AI Conversations, Reusable Prompt Libraries, Workspaces, Usage Credits, And Subscription-Based AI Access.",
+    icons: {
+        icon: "/icon.png",
+    },
 };
 
 export default function RootLayout({
