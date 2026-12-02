@@ -121,7 +121,7 @@ export function LoginForm() {
                     </Button>
 
                     <FieldSeparator>Or Continue With</FieldSeparator>
-                    <GithubAuthButton label="Continue with Github" />
+                    <GithubAuthButton label="Continue With Github" />
                     <p className="text-center text-sm text-muted-foreground">
                         Dont Have An Account?{" "}
                         <Link

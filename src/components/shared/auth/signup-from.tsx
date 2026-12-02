@@ -130,7 +130,7 @@ export function SignupForm() {
                     </Button>
 
                     <FieldSeparator>Or</FieldSeparator>
-                    <GithubAuthButton label="Continue with Github" />
+                    <GithubAuthButton label="Continue With Github" />
                     <p className="text-center text-sm text-muted-foreground">
                         Already Have An Account?{" "}
                         <Link
