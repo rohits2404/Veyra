@@ -1,0 +1,847 @@
+{
+    "type": "base",
+    "version": "10",
+    "dialect": "postgres",
+    "id": "27c6b534-ec2b-42a3-9cbe-b80f535e2e34",
+    "prevIds": ["00000000-0000-0000-0000-000000000000"],
+    "footprints": [
+        {
+            "statementType": "create_enum",
+            "statementTarget": ["enum", "public", "message_role"],
+            "writes": [
+                "s|enum|public.message_role",
+                "n|enum|public.message_role",
+                "e|enum|public.message_role",
+                "n|type|public.message_role"
+            ],
+            "reads": ["n|sch|public"]
+        },
+        {
+            "statementType": "create_table",
+            "statementTarget": ["table", "public", "chats"],
+            "writes": [
+                "s|tbl|public.chats",
+                "n|tbl|public.chats",
+                "e|tbl|public.chats",
+                "n|rel|public.chats",
+                "n|type|public.chats",
+                "n|rel|public.chats_pkey"
+            ],
+            "reads": ["n|sch|public"]
+        },
+        {
+            "statementType": "create_table",
+            "statementTarget": ["table", "public", "messages"],
+            "writes": [
+                "s|tbl|public.messages",
+                "n|tbl|public.messages",
+                "e|tbl|public.messages",
+                "n|rel|public.messages",
+                "n|type|public.messages",
+                "n|rel|public.messages_pkey"
+            ],
+            "reads": ["n|sch|public", "n|enum|public.message_role"]
+        },
+        {
+            "statementType": "create_table",
+            "statementTarget": ["table", "public", "profiles"],
+            "writes": [
+                "s|tbl|public.profiles",
+                "n|tbl|public.profiles",
+                "e|tbl|public.profiles",
+                "n|rel|public.profiles",
+                "n|type|public.profiles",
+                "n|rel|public.profiles_pkey"
+            ],
+            "reads": ["n|sch|public"]
+        },
+        {
+            "statementType": "create_table",
+            "statementTarget": ["table", "public", "prompts"],
+            "writes": [
+                "s|tbl|public.prompts",
+                "n|tbl|public.prompts",
+                "e|tbl|public.prompts",
+                "n|rel|public.prompts",
+                "n|type|public.prompts",
+                "n|rel|public.prompts_pkey"
+            ],
+            "reads": ["n|sch|public"]
+        },
+        {
+            "statementType": "create_table",
+            "statementTarget": ["table", "public", "subscriptions"],
+            "writes": [
+                "s|tbl|public.subscriptions",
+                "n|tbl|public.subscriptions",
+                "e|tbl|public.subscriptions",
+                "n|rel|public.subscriptions",
+                "n|type|public.subscriptions",
+                "n|rel|public.subscriptions_pkey",
+                "n|rel|public.subscriptions_profile_id_key"
+            ],
+            "reads": ["n|sch|public"]
+        },
+        {
+            "statementType": "create_table",
+            "statementTarget": ["table", "public", "workspaces"],
+            "writes": [
+                "s|tbl|public.workspaces",
+                "n|tbl|public.workspaces",
+                "e|tbl|public.workspaces",
+                "n|rel|public.workspaces",
+                "n|type|public.workspaces",
+                "n|rel|public.workspaces_pkey"
+            ],
+            "reads": ["n|sch|public"]
+        },
+        {
+            "statementType": "create_fk",
+            "statementTarget": ["table", "public", "chats"],
+            "writes": [
+                "s|fk|public.chats.chats_workspace_id_workspaces_id_fkey",
+                "n|fk|public.chats.chats_workspace_id_workspaces_id_fkey",
+                "e|fk|public.chats.chats_workspace_id_workspaces_id_fkey",
+                "n|con|public.chats.chats_workspace_id_workspaces_id_fkey"
+            ],
+            "reads": [
+                "n|tbl|public.chats",
+                "n|sch|public",
+                "n|tbl|public.workspaces",
+                "n|sch|public",
+                "n|col|public.chats.workspace_id",
+                "n|col|public.workspaces.id",
+                "e|uniqueness|public.workspaces.id"
+            ]
+        },
+        {
+            "statementType": "create_fk",
+            "statementTarget": ["table", "public", "messages"],
+            "writes": [
+                "s|fk|public.messages.messages_chat_id_chats_id_fkey",
+                "n|fk|public.messages.messages_chat_id_chats_id_fkey",
+                "e|fk|public.messages.messages_chat_id_chats_id_fkey",
+                "n|con|public.messages.messages_chat_id_chats_id_fkey"
+            ],
+            "reads": [
+                "n|tbl|public.messages",
+                "n|sch|public",
+                "n|tbl|public.chats",
+                "n|sch|public",
+                "n|col|public.messages.chat_id",
+                "n|col|public.chats.id",
+                "e|uniqueness|public.chats.id"
+            ]
+        },
+        {
+            "statementType": "create_fk",
+            "statementTarget": ["table", "public", "prompts"],
+            "writes": [
+                "s|fk|public.prompts.prompts_profile_id_profiles_id_fkey",
+                "n|fk|public.prompts.prompts_profile_id_profiles_id_fkey",
+                "e|fk|public.prompts.prompts_profile_id_profiles_id_fkey",
+                "n|con|public.prompts.prompts_profile_id_profiles_id_fkey"
+            ],
+            "reads": [
+                "n|tbl|public.prompts",
+                "n|sch|public",
+                "n|tbl|public.profiles",
+                "n|sch|public",
+                "n|col|public.prompts.profile_id",
+                "n|col|public.profiles.id",
+                "e|uniqueness|public.profiles.id"
+            ]
+        },
+        {
+            "statementType": "create_fk",
+            "statementTarget": ["table", "public", "prompts"],
+            "writes": [
+                "s|fk|public.prompts.prompts_workspace_id_workspaces_id_fkey",
+                "n|fk|public.prompts.prompts_workspace_id_workspaces_id_fkey",
+                "e|fk|public.prompts.prompts_workspace_id_workspaces_id_fkey",
+                "n|con|public.prompts.prompts_workspace_id_workspaces_id_fkey"
+            ],
+            "reads": [
+                "n|tbl|public.prompts",
+                "n|sch|public",
+                "n|tbl|public.workspaces",
+                "n|sch|public",
+                "n|col|public.prompts.workspace_id",
+                "n|col|public.workspaces.id",
+                "e|uniqueness|public.workspaces.id"
+            ]
+        },
+        {
+            "statementType": "create_fk",
+            "statementTarget": ["table", "public", "subscriptions"],
+            "writes": [
+                "s|fk|public.subscriptions.subscriptions_profile_id_profiles_id_fkey",
+                "n|fk|public.subscriptions.subscriptions_profile_id_profiles_id_fkey",
+                "e|fk|public.subscriptions.subscriptions_profile_id_profiles_id_fkey",
+                "n|con|public.subscriptions.subscriptions_profile_id_profiles_id_fkey"
+            ],
+            "reads": [
+                "n|tbl|public.subscriptions",
+                "n|sch|public",
+                "n|tbl|public.profiles",
+                "n|sch|public",
+                "n|col|public.subscriptions.profile_id",
+                "n|col|public.profiles.id",
+                "e|uniqueness|public.profiles.id"
+            ]
+        },
+        {
+            "statementType": "create_fk",
+            "statementTarget": ["table", "public", "workspaces"],
+            "writes": [
+                "s|fk|public.workspaces.workspaces_profile_id_profiles_id_fkey",
+                "n|fk|public.workspaces.workspaces_profile_id_profiles_id_fkey",
+                "e|fk|public.workspaces.workspaces_profile_id_profiles_id_fkey",
+                "n|con|public.workspaces.workspaces_profile_id_profiles_id_fkey"
+            ],
+            "reads": [
+                "n|tbl|public.workspaces",
+                "n|sch|public",
+                "n|tbl|public.profiles",
+                "n|sch|public",
+                "n|col|public.workspaces.profile_id",
+                "n|col|public.profiles.id",
+                "e|uniqueness|public.profiles.id"
+            ]
+        }
+    ],
+    "ddl": [
+        {
+            "schema": "public",
+            "name": "chats",
+            "isRlsEnabled": false,
+            "entityType": "tables"
+        },
+        {
+            "schema": "public",
+            "name": "messages",
+            "isRlsEnabled": false,
+            "entityType": "tables"
+        },
+        {
+            "schema": "public",
+            "name": "profiles",
+            "isRlsEnabled": false,
+            "entityType": "tables"
+        },
+        {
+            "schema": "public",
+            "name": "prompts",
+            "isRlsEnabled": false,
+            "entityType": "tables"
+        },
+        {
+            "schema": "public",
+            "name": "subscriptions",
+            "isRlsEnabled": false,
+            "entityType": "tables"
+        },
+        {
+            "schema": "public",
+            "name": "workspaces",
+            "isRlsEnabled": false,
+            "entityType": "tables"
+        },
+        {
+            "schema": "public",
+            "name": "message_role",
+            "values": ["user", "assistant"],
+            "entityType": "enums"
+        },
+        {
+            "schema": "public",
+            "table": "chats",
+            "name": "id",
+            "type": "uuid",
+            "typeSchema": null,
+            "notNull": true,
+            "dimensions": 0,
+            "default": "gen_random_uuid()",
+            "generated": null,
+            "identity": null,
+            "entityType": "columns"
+        },
+        {
+            "schema": "public",
+            "table": "chats",
+            "name": "title",
+            "type": "text",
+            "typeSchema": null,
+            "notNull": true,
+            "dimensions": 0,
+            "default": null,
+            "generated": null,
+            "identity": null,
+            "entityType": "columns"
+        },
+        {
+            "schema": "public",
+            "table": "chats",
+            "name": "workspace_id",
+            "type": "uuid",
+            "typeSchema": null,
+            "notNull": true,
+            "dimensions": 0,
+            "default": null,
+            "generated": null,
+            "identity": null,
+            "entityType": "columns"
+        },
+        {
+            "schema": "public",
+            "table": "chats",
+            "name": "is_pinned",
+            "type": "boolean",
+            "typeSchema": null,
+            "notNull": true,
+            "dimensions": 0,
+            "default": "false",
+            "generated": null,
+            "identity": null,
+            "entityType": "columns"
+        },
+        {
+            "schema": "public",
+            "table": "chats",
+            "name": "created_at",
+            "type": "timestamp",
+            "typeSchema": null,
+            "notNull": true,
+            "dimensions": 0,
+            "default": "now()",
+            "generated": null,
+            "identity": null,
+            "entityType": "columns"
+        },
+        {
+            "schema": "public",
+            "table": "messages",
+            "name": "id",
+            "type": "uuid",
+            "typeSchema": null,
+            "notNull": true,
+            "dimensions": 0,
+            "default": "gen_random_uuid()",
+            "generated": null,
+            "identity": null,
+            "entityType": "columns"
+        },
+        {
+            "schema": "public",
+            "table": "messages",
+            "name": "chat_id",
+            "type": "uuid",
+            "typeSchema": null,
+            "notNull": true,
+            "dimensions": 0,
+            "default": null,
+            "generated": null,
+            "identity": null,
+            "entityType": "columns"
+        },
+        {
+            "schema": "public",
+            "table": "messages",
+            "name": "role",
+            "type": "message_role",
+            "typeSchema": "public",
+            "notNull": true,
+            "dimensions": 0,
+            "default": null,
+            "generated": null,
+            "identity": null,
+            "entityType": "columns"
+        },
+        {
+            "schema": "public",
+            "table": "messages",
+            "name": "content",
+            "type": "text",
+            "typeSchema": null,
+            "notNull": true,
+            "dimensions": 0,
+            "default": null,
+            "generated": null,
+            "identity": null,
+            "entityType": "columns"
+        },
+        {
+            "schema": "public",
+            "table": "messages",
+            "name": "created_at",
+            "type": "timestamp",
+            "typeSchema": null,
+            "notNull": true,
+            "dimensions": 0,
+            "default": "now()",
+            "generated": null,
+            "identity": null,
+            "entityType": "columns"
+        },
+        {
+            "schema": "public",
+            "table": "profiles",
+            "name": "id",
+            "type": "uuid",
+            "typeSchema": null,
+            "notNull": true,
+            "dimensions": 0,
+            "default": null,
+            "generated": null,
+            "identity": null,
+            "entityType": "columns"
+        },
+        {
+            "schema": "public",
+            "table": "profiles",
+            "name": "full_name",
+            "type": "text",
+            "typeSchema": null,
+            "notNull": false,
+            "dimensions": 0,
+            "default": null,
+            "generated": null,
+            "identity": null,
+            "entityType": "columns"
+        },
+        {
+            "schema": "public",
+            "table": "profiles",
+            "name": "avatar_url",
+            "type": "text",
+            "typeSchema": null,
+            "notNull": false,
+            "dimensions": 0,
+            "default": null,
+            "generated": null,
+            "identity": null,
+            "entityType": "columns"
+        },
+        {
+            "schema": "public",
+            "table": "profiles",
+            "name": "updated_at",
+            "type": "timestamp",
+            "typeSchema": null,
+            "notNull": false,
+            "dimensions": 0,
+            "default": "now()",
+            "generated": null,
+            "identity": null,
+            "entityType": "columns"
+        },
+        {
+            "schema": "public",
+            "table": "prompts",
+            "name": "id",
+            "type": "uuid",
+            "typeSchema": null,
+            "notNull": true,
+            "dimensions": 0,
+            "default": "gen_random_uuid()",
+            "generated": null,
+            "identity": null,
+            "entityType": "columns"
+        },
+        {
+            "schema": "public",
+            "table": "prompts",
+            "name": "profile_id",
+            "type": "uuid",
+            "typeSchema": null,
+            "notNull": true,
+            "dimensions": 0,
+            "default": null,
+            "generated": null,
+            "identity": null,
+            "entityType": "columns"
+        },
+        {
+            "schema": "public",
+            "table": "prompts",
+            "name": "workspace_id",
+            "type": "uuid",
+            "typeSchema": null,
+            "notNull": false,
+            "dimensions": 0,
+            "default": null,
+            "generated": null,
+            "identity": null,
+            "entityType": "columns"
+        },
+        {
+            "schema": "public",
+            "table": "prompts",
+            "name": "title",
+            "type": "text",
+            "typeSchema": null,
+            "notNull": true,
+            "dimensions": 0,
+            "default": null,
+            "generated": null,
+            "identity": null,
+            "entityType": "columns"
+        },
+        {
+            "schema": "public",
+            "table": "prompts",
+            "name": "content",
+            "type": "text",
+            "typeSchema": null,
+            "notNull": true,
+            "dimensions": 0,
+            "default": null,
+            "generated": null,
+            "identity": null,
+            "entityType": "columns"
+        },
+        {
+            "schema": "public",
+            "table": "prompts",
+            "name": "category",
+            "type": "text",
+            "typeSchema": null,
+            "notNull": true,
+            "dimensions": 0,
+            "default": "'General'",
+            "generated": null,
+            "identity": null,
+            "entityType": "columns"
+        },
+        {
+            "schema": "public",
+            "table": "prompts",
+            "name": "is_favorite",
+            "type": "boolean",
+            "typeSchema": null,
+            "notNull": true,
+            "dimensions": 0,
+            "default": "false",
+            "generated": null,
+            "identity": null,
+            "entityType": "columns"
+        },
+        {
+            "schema": "public",
+            "table": "prompts",
+            "name": "created_at",
+            "type": "timestamp",
+            "typeSchema": null,
+            "notNull": true,
+            "dimensions": 0,
+            "default": "now()",
+            "generated": null,
+            "identity": null,
+            "entityType": "columns"
+        },
+        {
+            "schema": "public",
+            "table": "subscriptions",
+            "name": "id",
+            "type": "uuid",
+            "typeSchema": null,
+            "notNull": true,
+            "dimensions": 0,
+            "default": "gen_random_uuid()",
+            "generated": null,
+            "identity": null,
+            "entityType": "columns"
+        },
+        {
+            "schema": "public",
+            "table": "subscriptions",
+            "name": "profile_id",
+            "type": "uuid",
+            "typeSchema": null,
+            "notNull": true,
+            "dimensions": 0,
+            "default": null,
+            "generated": null,
+            "identity": null,
+            "entityType": "columns"
+        },
+        {
+            "schema": "public",
+            "table": "subscriptions",
+            "name": "plan_type",
+            "type": "text",
+            "typeSchema": null,
+            "notNull": true,
+            "dimensions": 0,
+            "default": "'free'",
+            "generated": null,
+            "identity": null,
+            "entityType": "columns"
+        },
+        {
+            "schema": "public",
+            "table": "subscriptions",
+            "name": "stripe_customer_id",
+            "type": "text",
+            "typeSchema": null,
+            "notNull": false,
+            "dimensions": 0,
+            "default": null,
+            "generated": null,
+            "identity": null,
+            "entityType": "columns"
+        },
+        {
+            "schema": "public",
+            "table": "subscriptions",
+            "name": "stripe_subscription_id",
+            "type": "text",
+            "typeSchema": null,
+            "notNull": false,
+            "dimensions": 0,
+            "default": null,
+            "generated": null,
+            "identity": null,
+            "entityType": "columns"
+        },
+        {
+            "schema": "public",
+            "table": "subscriptions",
+            "name": "status",
+            "type": "text",
+            "typeSchema": null,
+            "notNull": false,
+            "dimensions": 0,
+            "default": null,
+            "generated": null,
+            "identity": null,
+            "entityType": "columns"
+        },
+        {
+            "schema": "public",
+            "table": "subscriptions",
+            "name": "credits_allowed",
+            "type": "integer",
+            "typeSchema": null,
+            "notNull": true,
+            "dimensions": 0,
+            "default": "10",
+            "generated": null,
+            "identity": null,
+            "entityType": "columns"
+        },
+        {
+            "schema": "public",
+            "table": "subscriptions",
+            "name": "credits_used",
+            "type": "integer",
+            "typeSchema": null,
+            "notNull": true,
+            "dimensions": 0,
+            "default": "0",
+            "generated": null,
+            "identity": null,
+            "entityType": "columns"
+        },
+        {
+            "schema": "public",
+            "table": "subscriptions",
+            "name": "current_period_end",
+            "type": "timestamp",
+            "typeSchema": null,
+            "notNull": false,
+            "dimensions": 0,
+            "default": null,
+            "generated": null,
+            "identity": null,
+            "entityType": "columns"
+        },
+        {
+            "schema": "public",
+            "table": "workspaces",
+            "name": "id",
+            "type": "uuid",
+            "typeSchema": null,
+            "notNull": true,
+            "dimensions": 0,
+            "default": "gen_random_uuid()",
+            "generated": null,
+            "identity": null,
+            "entityType": "columns"
+        },
+        {
+            "schema": "public",
+            "table": "workspaces",
+            "name": "name",
+            "type": "text",
+            "typeSchema": null,
+            "notNull": true,
+            "dimensions": 0,
+            "default": null,
+            "generated": null,
+            "identity": null,
+            "entityType": "columns"
+        },
+        {
+            "schema": "public",
+            "table": "workspaces",
+            "name": "profile_id",
+            "type": "uuid",
+            "typeSchema": null,
+            "notNull": true,
+            "dimensions": 0,
+            "default": null,
+            "generated": null,
+            "identity": null,
+            "entityType": "columns"
+        },
+        {
+            "schema": "public",
+            "table": "workspaces",
+            "name": "created_at",
+            "type": "timestamp",
+            "typeSchema": null,
+            "notNull": true,
+            "dimensions": 0,
+            "default": "now()",
+            "generated": null,
+            "identity": null,
+            "entityType": "columns"
+        },
+        {
+            "schema": "public",
+            "table": "chats",
+            "name": "chats_workspace_id_workspaces_id_fkey",
+            "nameExplicit": false,
+            "columns": ["workspace_id"],
+            "schemaTo": "public",
+            "tableTo": "workspaces",
+            "columnsTo": ["id"],
+            "onUpdate": "NO ACTION",
+            "onDelete": "CASCADE",
+            "entityType": "fks"
+        },
+        {
+            "schema": "public",
+            "table": "messages",
+            "name": "messages_chat_id_chats_id_fkey",
+            "nameExplicit": false,
+            "columns": ["chat_id"],
+            "schemaTo": "public",
+            "tableTo": "chats",
+            "columnsTo": ["id"],
+            "onUpdate": "NO ACTION",
+            "onDelete": "CASCADE",
+            "entityType": "fks"
+        },
+        {
+            "schema": "public",
+            "table": "prompts",
+            "name": "prompts_profile_id_profiles_id_fkey",
+            "nameExplicit": false,
+            "columns": ["profile_id"],
+            "schemaTo": "public",
+            "tableTo": "profiles",
+            "columnsTo": ["id"],
+            "onUpdate": "NO ACTION",
+            "onDelete": "CASCADE",
+            "entityType": "fks"
+        },
+        {
+            "schema": "public",
+            "table": "prompts",
+            "name": "prompts_workspace_id_workspaces_id_fkey",
+            "nameExplicit": false,
+            "columns": ["workspace_id"],
+            "schemaTo": "public",
+            "tableTo": "workspaces",
+            "columnsTo": ["id"],
+            "onUpdate": "NO ACTION",
+            "onDelete": "CASCADE",
+            "entityType": "fks"
+        },
+        {
+            "schema": "public",
+            "table": "subscriptions",
+            "name": "subscriptions_profile_id_profiles_id_fkey",
+            "nameExplicit": false,
+            "columns": ["profile_id"],
+            "schemaTo": "public",
+            "tableTo": "profiles",
+            "columnsTo": ["id"],
+            "onUpdate": "NO ACTION",
+            "onDelete": "CASCADE",
+            "entityType": "fks"
+        },
+        {
+            "schema": "public",
+            "table": "workspaces",
+            "name": "workspaces_profile_id_profiles_id_fkey",
+            "nameExplicit": false,
+            "columns": ["profile_id"],
+            "schemaTo": "public",
+            "tableTo": "profiles",
+            "columnsTo": ["id"],
+            "onUpdate": "NO ACTION",
+            "onDelete": "CASCADE",
+            "entityType": "fks"
+        },
+        {
+            "schema": "public",
+            "table": "chats",
+            "name": "chats_pkey",
+            "columns": ["id"],
+            "nameExplicit": false,
+            "entityType": "pks"
+        },
+        {
+            "schema": "public",
+            "table": "messages",
+            "name": "messages_pkey",
+            "columns": ["id"],
+            "nameExplicit": false,
+            "entityType": "pks"
+        },
+        {
+            "schema": "public",
+            "table": "profiles",
+            "name": "profiles_pkey",
+            "columns": ["id"],
+            "nameExplicit": false,
+            "entityType": "pks"
+        },
+        {
+            "schema": "public",
+            "table": "prompts",
+            "name": "prompts_pkey",
+            "columns": ["id"],
+            "nameExplicit": false,
+            "entityType": "pks"
+        },
+        {
+            "schema": "public",
+            "table": "subscriptions",
+            "name": "subscriptions_pkey",
+            "columns": ["id"],
+            "nameExplicit": false,
+            "entityType": "pks"
+        },
+        {
+            "schema": "public",
+            "table": "workspaces",
+            "name": "workspaces_pkey",
+            "columns": ["id"],
+            "nameExplicit": false,
+            "entityType": "pks"
+        },
+        {
+            "schema": "public",
+            "table": "subscriptions",
+            "name": "subscriptions_profile_id_key",
+            "nameExplicit": false,
+            "columns": ["profile_id"],
+            "nullsNotDistinct": false,
+            "entityType": "uniques"
+        }
+    ]
+}
