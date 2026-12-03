@@ -5,6 +5,8 @@ import { getWorkspaces } from "@/lib/actions/workspaces";
 import { redirect } from "next/navigation";
 import React from "react";
 
+export const dynamic = "force-dynamic";
+
 const DashboardLayout = async ({ children }: { children: React.ReactNode }) => {
     const [user, subscription, workspacesList] = await Promise.all([
         getUserMetadata(),
