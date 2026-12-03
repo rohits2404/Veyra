@@ -91,3 +91,15 @@ export async function assertCanSendMessage(profileId: string) {
 export async function incrementCreditsUsed(profileId: string) {
     await consumeMessageCredit(profileId);
 }
+
+export async function refundMessageCredit(profileId: string) {
+    await db
+        .update(subscriptions)
+        .set({ creditsUsed: sql`${subscriptions.creditsUsed} - 1` })
+        .where(
+            and(
+                eq(subscriptions.profileId, profileId),
+                sql`${subscriptions.creditsUsed} > 0`,
+            ),
+        );
+}
