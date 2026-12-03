@@ -94,11 +94,7 @@ export function AppSidebar({ user, subscription, workspaces }: SidebarProps) {
                 href={"/dashboard"}
                 className="flex items-center gap-2.5 px-2 pb-6 border-b border-border/60 transition-opacity hover:opacity-80 cursor-pointer"
             >
-                <div className="flex w-7 h-7 items-center justify-center rounded-lg bg-foreground text-background shadow-sm">
-                    <span className="text-xs font-black tracking-tighter">
-                        AS
-                    </span>
-                </div>
+                <img src={"/logo.png"} alt="Logo" className="w-7 h-7" />
                 <span className="text-base font-bold tracking-tight text-foreground">
                     Veyra Space
                 </span>
